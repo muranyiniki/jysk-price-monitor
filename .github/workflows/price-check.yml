@@ -1,0 +1,24 @@
+name: JYSK Árfigyelő Task
+
+on:
+  schedule:
+    - cron: '0 8 * * *' # Minden nap reggel 8-kor fut le automatikusan
+  workflow_dispatch: # Ez a gomb, amivel kézzel is elindíthatod tesztelni
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kod letoltese
+        uses: actions/checkout@v4
+
+      - name: Node.js beallitasa
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fuggosegek telepitese
+        run: npm install
+
+      - name: Szkript futtatasa
+        run: node index.js
