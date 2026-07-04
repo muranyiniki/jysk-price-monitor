@@ -3,7 +3,7 @@ name: JYSK Árfigyelő Task
 on:
   schedule:
     - cron: '0 8 * * *' # Minden nap reggel 8-kor fut le automatikusan
-  workflow_dispatch: # Ez a gomb, amivel kézzel is elindíthatod tesztelni
+  workflow_dispatch: # Kézi indítás gomb
 
 jobs:
   check:
@@ -15,10 +15,12 @@ jobs:
       - name: Node.js beallitasa
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24 # Átállítva a legfrissebb Node 24-re, hogy a figyelmeztetés eltűnjön
 
-      - name: Fuggosegek telepitese
-        run: npm install
+      - name: Fuggosegek megnyitasa es Puppeteer bongeszo telepitese
+        run: |
+          npm install
+          npx puppeteer browsers install chrome
 
       - name: Szkript futtatasa
         run: node index.js
