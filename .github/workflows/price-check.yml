@@ -20,8 +20,8 @@ jobs:
       - name: Függőségek telepítése
         run: npm install
 
-      - name: Hivatalos Microsoft Playwright környezet telepítése (Minden Linuxos hiányosságot pótol)
-        run: npx playwright install --with-deps chromium
+      - name: Puppeteer Chromium függőségek telepítése
+        run: npx puppeteer browsers install chrome
 
       - name: Szkript futtatasa
         run: node index.js
