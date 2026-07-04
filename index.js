@@ -11,15 +11,15 @@ async function checkPrice() {
   console.log("Böngésző indítása...");
 
   // Elindítjuk a háttérben futó böngészőt
-  const browser = await puppeteer.launch({
-    headless: true, // true = a háttérben fut, false = látni fogod felugrani a krómot
-    args: [
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-      "--disable-gpu",
-      "--disable-dev-shm-usage",
-    ],
-  });
+ const browser = await puppeteer.launch({ 
+        headless: true,
+        args: [
+            '--no-sandbox', 
+            '--disable-setuid-sandbox',
+            '--disable-dev-shm-usage',
+            '--disable-gpu'
+        ]
+    });
 
   const page = await browser.newPage();
 
