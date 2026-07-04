@@ -2,8 +2,8 @@ name: JYSK Árfigyelő Task
 
 on:
   schedule:
-    - cron: '0 8 * * *' # Minden nap reggel 8-kor fut le automatikusan
-  workflow_dispatch: # Kézi indítás gomb
+    - cron: '0 8 * * *'
+  workflow_dispatch:
 
 jobs:
   check:
@@ -15,11 +15,13 @@ jobs:
       - name: Node.js beallitasa
         uses: actions/setup-node@v4
         with:
-          node-version: 24 # Átállítva a legfrissebb Node 24-re, hogy a figyelmeztetés eltűnjön
+          node-version: 24
 
-      - name: Fuggosegek megnyitasa es Puppeteer bongeszo telepitese
+      - name: Fuggosegek megnyitasa es Rendszerfajlok telepitese
         run: |
           npm install
+          # Ez a parancs feltelepíti a Linux alá a hiányzó grafikus könyvtárakat:
+          npx playwright install-deps chrome
           npx puppeteer browsers install chrome
 
       - name: Szkript futtatasa
