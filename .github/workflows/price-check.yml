@@ -17,12 +17,11 @@ jobs:
         with:
           node-version: 24
 
-      - name: Fuggosegek megnyitasa es Rendszerfajlok telepitese
-        run: |
-          npm install
-          # Ez a parancs feltelepíti a Linux alá a hiányzó grafikus könyvtárakat:
-          npx playwright install-deps chrome
-          npx puppeteer browsers install chrome
+      - name: Függőségek telepítése
+        run: npm install
+
+      - name: Hivatalos Microsoft Playwright környezet telepítése (Minden Linuxos hiányosságot pótol)
+        run: npx playwright install --with-deps chromium
 
       - name: Szkript futtatasa
         run: node index.js
