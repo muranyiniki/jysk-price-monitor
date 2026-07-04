@@ -71,7 +71,7 @@ async function checkPrice() {
     console.log(`Siker! A fotel jelenlegi ára: ${currentPrice} Ft`);
 
     // Vizsgálat: alacsonyabb vagy egyenlő az ár, mint a limitünk?
-    if (currentPrice <= ALAP_AR) {
+    if (currentPrice < ALAP_AR) {
       console.log("Az ár megfelelő! Értesítés küldése Discordra...");
       await sendDiscordMessage(currentPrice);
     } else {
