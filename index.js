@@ -11,6 +11,8 @@ async function checkPrice() {
 
   // Elindítjuk a háttérben futó böngészőt - hozzáadva a felhőhöz szükséges paraméterek
   const browser = await puppeteer.launch({
+    executablePath:
+      "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
     headless: true,
     args: [
       "--no-sandbox",
