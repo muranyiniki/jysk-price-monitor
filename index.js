@@ -3,8 +3,7 @@ const puppeteer = require("puppeteer");
 // BEÁLLÍTÁSOK
 const FOTEL_URL =
   "https://jysk.hu/nappali/fotelek/fotel-hundested-tortfeher-teddy-pluss-szovet-natur-tolgyszin";
-const DISCORD_WEBHOOK_URL =
-  "https://discordapp.com/api/webhooks/1522968378187452467/XsfRmPZutHfR9iXXyIuSlXto1elj311O3kntaz-RkI98uG5F6rR64LadBdt4OrNVDs8B";
+const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
 const ALAP_AR = 59900;
 
 async function checkPrice() {
