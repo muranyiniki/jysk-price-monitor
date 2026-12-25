@@ -2,25 +2,25 @@ const puppeteer = require("puppeteer");
 
 // BEÁLLÍTÁSOK
 const FOTEL_URL =
-  "https://jysk.hu/nappali/fotelek/fotel-hundested-tortfeher-teddy-pluss-szovet-natur-tolgy?utm_source=google&utm_medium=cpc_shopping_brand&utm_campaign=5.%20JHU%20-%20Shopping%20-%20BG%20%28Brand%20generic%29%20-%20CSS&utm_content=All%20products&utm_term=3640222&gad_source=1&gad_campaignid=10645429669&gbraid=0AAAAADySOwSU49v-_BcFEyiN1txOFItcc&gclid=CjwKCAjwu53SBhAhEiwAJzSLNh3LtSkvjgRUvzHJYQPgtBAWftX4ja_p8KG3OaUc5y45elNeIv0tfBoCEa0QAvD_BwE";
+  "https://jysk.hu/nappali/fotelek/fotel-hundested-tortfeher-teddy-pluss-szovet-natur-tolgyszin";
 const DISCORD_WEBHOOK_URL =
   "https://discordapp.com/api/webhooks/1522968378187452467/XsfRmPZutHfR9iXXyIuSlXto1elj311O3kntaz-RkI98uG5F6rR64LadBdt4OrNVDs8B";
-const ALAP_AR = 59900; 
+const ALAP_AR = 59900;
 
 async function checkPrice() {
   console.log("Böngésző indítása...");
 
   // Elindítjuk a háttérben futó böngészőt - hozzáadva a felhőhöz szükséges paraméterek
-  const browser = await puppeteer.launch({ 
-        headless: true,
-        args: [
-            '--no-sandbox', 
-            '--disable-setuid-sandbox',
-            '--disable-dev-shm-usage',
-            '--disable-gpu',
-            '--single-process' // Ez a kapcsoló létfontosságú a GitHub Linux szerverének!
-        ]
-    });
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
+      "--single-process", // Ez a kapcsoló létfontosságú a GitHub Linux szerverének!
+    ],
+  });
 
   const page = await browser.newPage();
 
@@ -31,38 +31,48 @@ async function checkPrice() {
   try {
     console.log("JYSK oldal betöltése...");
     // A domcontentloaded gyorsabb és stabilabb felhőben, mint a networkidle2
-    await page.goto(FOTEL_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.goto(FOTEL_URL, {
+      waitUntil: "domcontentloaded",
+      timeout: 60000,
+    });
 
     console.log("Várunk 5 másodpercet a dinamikus adatok betöltődésére...");
-    await new Promise(r => setTimeout(r, 5000));
+    await new Promise((r) => setTimeout(r, 5000));
 
     console.log("Ár kikeresése univerzális és rugalmas módszerrel...");
-    
+
     // Nem bízunk egyetlen osztályban, hanem a böngészőben futtatva több lehetőséget is végigpróbálunk
     const priceText = await page.evaluate(() => {
-        const selectors = [
-            '.product-price-value',
-            '.product-price__price',
-            '[data-testid="product-price"]',
-            '.price-value',
-            '.price'
-        ];
-        
-        for (let selector of selectors) {
-            const el = document.querySelector(selector);
-            if (el && el.innerText.trim()) {
-                return el.innerText;
-            }
+      const selectors = [
+        ".product-price-value",
+        ".product-price__price",
+        '[data-testid="product-price"]',
+        ".price-value",
+        ".price",
+      ];
+
+      for (let selector of selectors) {
+        const el = document.querySelector(selector);
+        if (el && el.innerText.trim()) {
+          return el.innerText;
         }
-        
-        // Végső mentőöv: megkeressük az első olyan elemet, amiben a 'Ft' szöveg szerepel
-        const spans = Array.from(document.querySelectorAll('span, div'));
-        const priceSpan = spans.find(el => el.innerText && el.innerText.includes('Ft') && el.innerText.length < 20);
-        return priceSpan ? priceSpan.innerText : null;
+      }
+
+      // Végső mentőöv: megkeressük az első olyan elemet, amiben a 'Ft' szöveg szerepel
+      const spans = Array.from(document.querySelectorAll("span, div"));
+      const priceSpan = spans.find(
+        (el) =>
+          el.innerText &&
+          el.innerText.includes("Ft") &&
+          el.innerText.length < 20,
+      );
+      return priceSpan ? priceSpan.innerText : null;
     });
 
     if (!priceText) {
-        throw new Error("Nem sikerült megtalálni az árat az oldalon! Lehet, hogy módosult a JYSK szerkezete.");
+      throw new Error(
+        "Nem sikerült megtalálni az árat az oldalon! Lehet, hogy módosult a JYSK szerkezete.",
+      );
     }
 
     // Csak a számokat tartjuk meg
